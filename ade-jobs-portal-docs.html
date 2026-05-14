@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADE Jobs Portal — Complete Documentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Inter:wght@400;500&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ade-navy:       #1E2A5A;
+    --ade-navy-alt:   #2B3A73;
+    --ade-teal:       #6EC1C2;
+    --ade-teal-dark:  #4FA7A8;
+    --ade-teal-light: #A8DADC;
+    --ade-gray:       #F5F7FA;
+    --white:          #FFFFFF;
+    --text-body:      #1A1A2E;
+    --text-muted:     #5A6070;
+    --card-shadow:    0 2px 12px rgba(30,42,90,0.10), 0 1px 3px rgba(30,42,90,0.07);
+    --radius:         14px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    color: var(--text-body);
+    background: var(--ade-gray);
+    line-height: 1.75;
+  }
+
+  /* ── TOC (sidebar) ── */
+  #toc {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 260px;
+    height: 100vh;
+    background: var(--ade-navy);
+    overflow-y: auto;
+    padding: 28px 0 40px;
+    z-index: 100;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ade-teal-dark) transparent;
+  }
+  #toc::-webkit-scrollbar { width: 4px; }
+  #toc::-webkit-scrollbar-thumb { background: var(--ade-teal-dark); border-radius: 2px; }
+
+  #toc .toc-logo {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--ade-teal-light);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0 24px 20px;
+    border-bottom: 1px solid rgba(110,193,194,0.18);
+    margin-bottom: 16px;
+  }
+
+  #toc nav a {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.68);
+    text-decoration: none;
+    padding: 5px 24px;
+    line-height: 1.5;
+    transition: color 0.15s, background 0.15s;
+  }
+  #toc nav a:hover {
+    color: var(--ade-teal-light);
+    background: rgba(110,193,194,0.07);
+  }
+  #toc nav .toc-part {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ade-teal);
+    padding: 14px 24px 4px;
+  }
+  #toc nav .toc-sub {
+    padding-left: 36px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.50);
+  }
+  #toc nav .toc-sub:hover { color: var(--ade-teal-light); }
+
+  /* ── Main content ── */
+  #main {
+    margin-left: 260px;
+    min-height: 100vh;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    background: var(--ade-navy);
+    padding: 80px 72px 72px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(110,193,194,0.07);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(110,193,194,0.05);
+  }
+  .hero-eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ade-teal);
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 42px;
+    color: #F0F4FF;
+    line-height: 1.18;
+    margin-bottom: 8px;
+    max-width: 580px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero h1 span {
+    display: inline-block;
+    border-bottom: 3px solid var(--ade-teal);
+    padding-bottom: 3px;
+  }
+  .hero-tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 19px;
+    color: var(--ade-teal-light);
+    margin: 22px 0 32px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-desc {
+    font-size: 15px;
+    color: rgba(240,244,255,0.72);
+    max-width: 560px;
+    line-height: 1.8;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-nav {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 36px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-nav a {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    padding: 9px 18px;
+    border-radius: 6px;
+    transition: all 0.15s;
+  }
+  .hero-nav a.primary {
+    background: var(--ade-teal);
+    color: var(--ade-navy);
+  }
+  .hero-nav a.primary:hover { background: var(--ade-teal-dark); }
+  .hero-nav a.secondary {
+    background: rgba(110,193,194,0.12);
+    color: var(--ade-teal-light);
+    border: 1px solid rgba(110,193,194,0.25);
+  }
+  .hero-nav a.secondary:hover { background: rgba(110,193,194,0.20); }
+
+  /* ── Content wrapper ── */
+  .content {
+    padding: 64px 72px 80px;
+    max-width: 900px;
+  }
+
+  /* ── Part dividers ── */
+  .part-divider {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin: 60px 0 48px;
+  }
+  .part-divider .chip {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    background: var(--ade-teal);
+    color: var(--ade-navy);
+    padding: 6px 14px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .part-divider .line {
+    flex: 1;
+    height: 1px;
+    background: rgba(30,42,90,0.12);
+  }
+  .part-divider .part-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 22px;
+    color: var(--ade-navy);
+  }
+
+  /* ── Section headers ── */
+  h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 26px;
+    color: var(--ade-navy);
+    margin: 48px 0 18px;
+    padding-top: 8px;
+  }
+  h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 17px;
+    color: var(--ade-navy-alt);
+    margin: 32px 0 12px;
+  }
+  h4 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--ade-navy);
+    margin: 24px 0 8px;
+  }
+
+  /* ── Body text ── */
+  p { margin-bottom: 14px; font-size: 15px; line-height: 1.8; color: var(--text-body); }
+  p:last-child { margin-bottom: 0; }
+
+  strong { font-weight: 500; color: var(--ade-navy); }
+
+  a { color: var(--ade-teal-dark); text-decoration: underline; text-underline-offset: 2px; }
+  a:hover { color: var(--ade-navy); }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--card-shadow);
+    padding: 28px 32px;
+    margin: 24px 0;
+  }
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .card-sm {
+    background: var(--white);
+    border-radius: 10px;
+    box-shadow: var(--card-shadow);
+    padding: 20px 22px;
+  }
+  .card-sm .card-label {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ade-teal-dark);
+    margin-bottom: 8px;
+  }
+  .card-sm p { font-size: 14px; color: var(--text-muted); margin: 0; }
+
+  /* ── Code / mono ── */
+  code {
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    color: var(--ade-navy);
+    background: var(--ade-gray);
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+  pre {
+    background: var(--ade-navy);
+    color: var(--ade-teal-light);
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    padding: 22px 26px;
+    border-radius: 10px;
+    margin: 20px 0;
+    overflow-x: auto;
+  }
+  pre code {
+    background: none;
+    color: inherit;
+    font-size: inherit;
+    padding: 0;
+  }
+
+  /* ── Tables ── */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 24px 0;
+    border-radius: var(--radius);
+    box-shadow: var(--card-shadow);
+    page-break-inside: avoid;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  thead tr {
+    background: var(--ade-navy);
+    color: #F0F4FF;
+  }
+  thead th {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 13px 16px;
+    text-align: left;
+    white-space: nowrap;
+  }
+  tbody tr:nth-child(even) { background: var(--ade-gray); }
+  tbody tr:nth-child(odd)  { background: var(--white); }
+  tbody td {
+    padding: 11px 16px;
+    color: var(--text-body);
+    border-bottom: 1px solid rgba(30,42,90,0.06);
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+
+  td.center { text-align: center; }
+
+  /* ── Badges ── */
+  .badge {
+    display: inline-block;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border-radius: 4px;
+    margin: 0 2px;
+  }
+  .badge-navy  { background: var(--ade-navy); color: #F0F4FF; }
+  .badge-teal  { background: var(--ade-teal-light); color: var(--ade-navy); }
+  .badge-gray  { background: var(--ade-gray); color: var(--text-muted); border: 1px solid rgba(30,42,90,0.12); }
+
+  /* ── Lists ── */
+  ul, ol { margin: 12px 0 16px 22px; }
+  li { font-size: 15px; line-height: 1.75; margin-bottom: 6px; }
+  li p { margin: 0; }
+
+  /* ── Flow diagram (job states) ── */
+  .flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0;
+    background: var(--ade-gray);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 20px 0;
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+  }
+  .flow-node {
+    background: var(--white);
+    border: 1.5px solid rgba(30,42,90,0.18);
+    border-radius: 6px;
+    padding: 7px 13px;
+    color: var(--ade-navy);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .flow-node.active-node {
+    background: var(--ade-teal-light);
+    border-color: var(--ade-teal-dark);
+    color: var(--ade-navy);
+  }
+  .flow-node.rejected-node {
+    background: #FFF0F0;
+    border-color: #E8A0A0;
+    color: #7A2020;
+  }
+  .flow-arrow {
+    color: var(--ade-navy-alt);
+    font-size: 18px;
+    padding: 0 6px;
+    opacity: 0.5;
+  }
+  .flow-branch {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-start;
+  }
+
+  /* ── Tips / callouts ── */
+  .callout {
+    border-left: 4px solid var(--ade-teal);
+    background: rgba(110,193,194,0.08);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 20px 0;
+    font-size: 14px;
+    color: var(--text-body);
+  }
+  .callout strong { color: var(--ade-navy); }
+  .callout.warn {
+    border-left-color: #D4A017;
+    background: rgba(212,160,23,0.07);
+  }
+
+  /* ── Inline field table ── */
+  .field-table td:first-child {
+    font-weight: 500;
+    white-space: nowrap;
+    width: 220px;
+  }
+
+  /* ── Footer ── */
+  footer {
+    background: var(--ade-navy);
+    color: rgba(240,244,255,0.55);
+    font-size: 13px;
+    padding: 32px 72px;
+    margin-left: 0;
+    margin-top: 60px;
+  }
+  footer strong { color: var(--ade-teal-light); font-weight: 500; }
+
+  /* ── Appendix note ── */
+  .appendix-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--ade-navy);
+    font-weight: 500;
+    text-decoration: none;
+    background: var(--ade-gray);
+    border: 1px solid rgba(30,42,90,0.14);
+    border-radius: 6px;
+    padding: 8px 14px;
+    margin: 6px 6px 6px 0;
+    transition: background 0.15s;
+  }
+  .appendix-link:hover { background: rgba(110,193,194,0.12); color: var(--ade-navy); }
+  .appendix-link::before { content: '📄'; font-size: 15px; }
+
+  /* ── Pull quote ── */
+  blockquote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 19px;
+    color: var(--ade-navy-alt);
+    border-left: 4px solid var(--ade-teal);
+    padding: 12px 0 12px 24px;
+    margin: 28px 0;
+    line-height: 1.6;
+  }
+
+  /* ── HR ── */
+  hr {
+    border: none;
+    border-top: 1px solid rgba(30,42,90,0.10);
+    margin: 40px 0;
+  }
+
+  /* ── Print stylesheet ── */
+  @media print {
+    #toc { display: none; }
+    #main { margin-left: 0; }
+    .hero { padding: 40px 40px 36px; }
+    .content { padding: 30px 40px; }
+    .card, .card-sm { box-shadow: none; border: 1px solid rgba(30,42,90,0.15); }
+    .table-wrap { box-shadow: none; }
+    .card, .table-wrap, pre { page-break-inside: avoid; }
+    footer { margin-left: 0; }
+    a { color: var(--ade-navy); text-decoration: none; }
+    .hero-nav { display: none; }
+    body { background: white; }
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 900px) {
+    #toc { display: none; }
+    #main { margin-left: 0; }
+    .hero { padding: 48px 28px 40px; }
+    .content { padding: 40px 28px 60px; }
+    footer { padding: 28px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─────────────────────────────────── TOC ─────────────────────────────────── -->
+<aside id="toc" aria-label="Table of contents">
+  <div class="toc-logo">ADE Jobs Portal</div>
+  <nav>
+    <a href="#overview">Overview</a>
+    <div class="toc-part">Part I — Platform</div>
+    <a href="#what-it-is" class="toc-sub">What ADE Jobs Portal is</a>
+    <a href="#who-it-serves" class="toc-sub">Who it serves</a>
+    <a href="#verification" class="toc-sub">How verification works</a>
+    <a href="#job-lifecycle" class="toc-sub">Lifecycle of a job post</a>
+    <a href="#member-lifecycle" class="toc-sub">Lifecycle of a member</a>
+    <a href="#architecture" class="toc-sub">Architecture</a>
+    <div class="toc-part">Part II — Admin Guide</div>
+    <a href="#admin-panel" class="toc-sub">The admin panel</a>
+    <a href="#approving-members" class="toc-sub">Approving members</a>
+    <a href="#approving-posts" class="toc-sub">Approving job posts</a>
+    <a href="#member-imports" class="toc-sub">Member imports</a>
+    <a href="#settings" class="toc-sub">Settings & partner gates</a>
+    <a href="#email-automations-glance" class="toc-sub">Email automations</a>
+    <a href="#stripe-admin" class="toc-sub">Stripe — payments</a>
+    <a href="#maintenance" class="toc-sub">Routine maintenance</a>
+    <div class="toc-part">Part III — End Users</div>
+    <a href="#getting-started" class="toc-sub">Getting started</a>
+    <a href="#onboarding" class="toc-sub">Onboarding</a>
+    <a href="#for-producers" class="toc-sub">For Producers</a>
+    <a href="#for-editors" class="toc-sub">For Editors</a>
+    <a href="#dashboard" class="toc-sub">Your dashboard</a>
+    <a href="#talent-directory" class="toc-sub">Talent directory</a>
+    <a href="#account" class="toc-sub">Managing your account</a>
+    <div class="toc-part">Part IV — Reference</div>
+    <a href="#roles-permissions" class="toc-sub">Roles & permissions</a>
+    <a href="#status-reference" class="toc-sub">Status reference</a>
+    <a href="#email-catalog" class="toc-sub">Email catalog</a>
+    <a href="#brand" class="toc-sub">Brand guidelines</a>
+    <a href="#tech-stack" class="toc-sub">Tech stack</a>
+    <div class="toc-part">Appendix</div>
+    <a href="#glossary" class="toc-sub">Glossary</a>
+    <a href="#help" class="toc-sub">Where to get help</a>
+    <a href="#maintainer" class="toc-sub">Maintainer docs</a>
+  </nav>
+</aside>
+
+<!-- ─────────────────────────────────── MAIN ─────────────────────────────────── -->
+<div id="main">
+
+  <!-- HERO -->
+  <header class="hero" id="overview">
+    <p class="hero-eyebrow">Alliance of Doc Editors</p>
+    <h1><span>ADE Jobs Portal</span><br>Complete Documentation</h1>
+    <p class="hero-tagline">Post your next doc. Find your editor.</p>
+    <p class="hero-desc">A Next.js + Airtable platform built for the documentary post-production community. Producers post editing jobs; editors browse, apply, and get hired. Verification badges from ADE and DPA give both sides confidence in the room.</p>
+    <nav class="hero-nav" aria-label="Quick jump">
+      <a href="#admin-panel" class="primary">Admin Guide</a>
+      <a href="#for-producers" class="secondary">For Producers</a>
+      <a href="#for-editors" class="secondary">For Editors</a>
+      <a href="#roles-permissions" class="secondary">Reference</a>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="content">
+
+    <!-- ══════════════════════════════ PART I ══════════════════════════════ -->
+    <div class="part-divider">
+      <span class="chip">Part I</span>
+      <span class="part-title">Platform Overview</span>
+      <div class="line"></div>
+    </div>
+    <p style="color:var(--text-muted); font-size:14px;">For the commissioning organization and anyone who needs the full picture.</p>
+
+    <h2 id="what-it-is">What ADE Jobs Portal is</h2>
+    <p>ADE Jobs Portal is a vetted marketplace for documentary post-production work. Documentary editors and assistant editors find paid project listings; documentary producers post those listings and review applicants. Partner organizations — currently the Alliance of Doc Editors (ADE) and the Documentary Producers Alliance (DPA) — vouch for their members via verification badges that appear on every profile and listing.</p>
+    <p>The portal handles authentication, profile management, listing payment, admin moderation, and transactional email out of the box, so the operating team can focus on the people in the room rather than the plumbing underneath it.</p>
+
+    <h2 id="who-it-serves">Who it serves</h2>
+    <div class="card-grid">
+      <div class="card-sm">
+        <div class="card-label">Producers</div>
+        <p>Post jobs. Pay a small per-post fee via Stripe — both funds the platform and acts as a light spam filter. DPA partner-gate arrivals are auto-verified; direct signups enter a short admin-review queue.</p>
+      </div>
+      <div class="card-sm">
+        <div class="card-label">Editors</div>
+        <p>Browse and apply. Free. ADE partner-gate arrivals are auto-verified; direct signups are reviewed before the <span class="badge badge-navy">Verified ADE</span> badge is granted, though they can apply in the meantime.</p>
+      </div>
+      <div class="card-sm">
+        <div class="card-label">Admins</div>
+        <p>Moderate. Approve or reject pending members and posts, manage partner-gate codes, run member imports, and oversee Stripe payments. Admins also have full posting and applying privileges for testing or acting on behalf of others.</p>
+      </div>
+    </div>
+
+    <h2 id="verification">How verification works</h2>
+    <div class="card">
+      <h3 style="margin-top:0;">Partner gate path</h3>
+      <p>Each partner organization posts a private URL plus a short access code on their members-only page. Members visit the URL, enter the code, and sign in with Google. Their account is created with the correct role, the correct badge, and <code>Active</code> status in one motion. Admins never see the partner's member list; the partner never shares it. The portal trusts that anyone with the code is who the partner says they are.</p>
+      <ul>
+        <li>DPA gate URL: <code>/join/dpa</code> — creates Producer accounts with <span class="badge badge-teal">DPA Verified</span></li>
+        <li>ADE gate URL: <code>/join/ade</code> — creates Editor accounts with <span class="badge badge-navy">Verified ADE</span></li>
+      </ul>
+      <h3>Direct path</h3>
+      <p>Anyone can sign up at <code>/login</code> (Google, magic link, or email + password). They pick a role at <code>/onboarding</code>, fill in a short profile, and land on their dashboard with <code>Pending</code> status. An admin reviews them and either approves (status → <code>Active</code>, badge granted) or suspends them.</p>
+      <p>A member can have one badge, both, or neither. Suspending a member overrides their badges across the entire UI.</p>
+    </div>
+
+    <h2 id="job-lifecycle">Lifecycle of a job post</h2>
+    <p>A job post moves through up to six states.</p>
+    <div class="flow">
+      <div class="flow-node">Draft</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node">Pending Payment</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node">Pending Review</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-branch">
+        <div class="flow-node active-node">Active</div>
+        <div class="flow-node rejected-node">Rejected</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node">Closed</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>Draft</code></td><td>Reserved for future drafts-in-progress; current flow does not use it.</td></tr>
+          <tr><td><code>Pending Payment</code></td><td>Created when a Producer submits the post form. Saved but not visible; Producer must complete Stripe checkout to advance.</td></tr>
+          <tr><td><code>Pending Review</code></td><td>Set automatically after successful payment, or directly for posts by Editors and Admins (no payment required). Awaits admin approval.</td></tr>
+          <tr><td><code>Active</code></td><td>Live on the public board, searchable and applicable. Default expiry: 30 days.</td></tr>
+          <tr><td><code>Closed</code></td><td>Expired or manually closed. Read-only.</td></tr>
+          <tr><td><code>Rejected</code></td><td>Admin declined the post, optionally with a reason note sent by email. Read-only.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="member-lifecycle">Lifecycle of a member</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>Pending</code></td><td>Direct signup awaiting admin review. Can sign in and browse; no badge yet.</td></tr>
+          <tr><td><code>Active</code></td><td>Approved or auto-activated via partner gate. Full access for their role.</td></tr>
+          <tr><td><code>Suspended</code></td><td>Admin-rejected or removed. Sign-in works but actions are blocked; badges are hidden across the UI.</td></tr>
+          <tr><td><code>Imported</code></td><td>Row created via admin import tool; person hasn't signed in yet. Becomes <code>Active</code> (with import-specified badges) on first sign-in.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="architecture">Architecture in brief</h2>
+    <div class="card">
+      <h3 style="margin-top:0;">Frontend</h3>
+      <p>Next.js 15 (App Router, TypeScript, React 19), deployed on Vercel. All UI lives under <code>app/</code>, components under <code>components/</code>. Tailwind CSS handles styling with brand tokens in <code>tailwind.config.ts</code>. Pages are server-rendered with <code>force-dynamic</code> on user-facing routes so dashboards always reflect the latest Airtable state.</p>
+      <h3>Database</h3>
+      <p>Airtable holds every record — members, job postings, applications, payments, approvals, audit logs, and key/value settings. The portal reads and writes via the official <code>airtable</code> Node SDK from server-only code, with a 60-second TTL cache (tag-based invalidation on every mutation).</p>
+      <h3>Payments</h3>
+      <p>Stripe Checkout handles Producer payments. The portal creates a Checkout Session, redirects the user, and listens for the <code>checkout.session.completed</code> webhook. On success it writes a <code>payments</code> row, flips the job to <code>Pending Review</code>, and emails a receipt. Test/live mode toggled via env vars.</p>
+      <h3>Authentication</h3>
+      <p>NextAuth v5 — Google OAuth, magic-link email, or email + password (hashed server-side with Node's <code>scrypt</code>). On every sign-in the portal upserts a <code>members</code> row so the database always reflects who has accounts.</p>
+      <h3>Email</h3>
+      <p>All transactional email runs through <strong>Airtable Automations</strong>, not a third-party email service. Each automation watches a record change the portal already writes and sends a branded HTML email via the Gmail integration. Eight automations cover the full lifecycle.</p>
+      <h3>Hosting</h3>
+      <p>Vercel (Next.js app), Airtable (database), Stripe (payments), Gmail via Airtable (outbound mail). No other dependencies. No servers to maintain.</p>
+    </div>
+
+    <!-- ══════════════════════════════ PART II ══════════════════════════════ -->
+    <div class="part-divider">
+      <span class="chip">Part II</span>
+      <span class="part-title">Admin Guide</span>
+      <div class="line"></div>
+    </div>
+    <p style="color:var(--text-muted); font-size:14px;">For whoever moderates the platform day to day. Assumes you're signed in as an Admin.</p>
+
+    <div class="callout">
+      <strong>Not an admin yet?</strong> Ask another admin to set your <code>role</code> to <code>Admin</code> in the <code>members</code> Airtable table.
+    </div>
+
+    <h2 id="admin-panel">The admin panel</h2>
+    <p>Sign in, then either click <strong>Admin</strong> in the site header (visible only to admins) or visit <code>/admin</code> directly.</p>
+    <p>The admin panel is a single page with two queues side by side:</p>
+    <ul>
+      <li><strong>Pending members</strong> — direct signups awaiting verification. Each card shows name, email, role, location, links, and any partner badges claimed.</li>
+      <li><strong>Pending job posts</strong> — paid posts awaiting your final approval before going live.</li>
+    </ul>
+    <p>Above the queues: shortcut buttons to <strong>Credentials</strong> (<code>/admin/settings</code>) and <strong>Import</strong> (<code>/admin/import</code>).</p>
+
+    <h2 id="approving-members">Approving and rejecting members</h2>
+    <p>For each pending member:</p>
+    <ol>
+      <li>Read their bio, location, and the links they provided (website, LinkedIn, IMDb).</li>
+      <li>If they look legitimate and fit the platform's audience, click <strong>Approve</strong>. Status flips to <code>Active</code>; the <code>Verified ADE</code> badge is granted for Editors. DPA badge for Producers can be granted manually in Airtable if appropriate. Automation #4 sends a welcome email.</li>
+      <li>If something is off — wrong audience, suspicious links, duplicate account — click <strong>Reject</strong>. Status flips to <code>Suspended</code>. An optional note is included in the rejection email (Automation #5).</li>
+    </ol>
+    <div class="callout">
+      <strong>Tip:</strong> When in doubt, approve. Suspending later is easy; making a frustrated applicant wait is not.
+    </div>
+
+    <h2 id="approving-posts">Approving and rejecting job posts</h2>
+    <p>For each pending job post:</p>
+    <ol>
+      <li>Read the listing. Check that the title is descriptive, the compensation is real (not "$0" or "TBD"), and the project sounds like genuine documentary work.</li>
+      <li>Click <strong>Activate</strong> to publish. Status → <code>Active</code>, expiry set 30 days out, public listing live within seconds. Automation #1 emails the Producer.</li>
+      <li>Click <strong>Reject</strong> if it doesn't meet the bar — spam, wrong audience, missing critical details. Add an optional note; Automation #6 emails the Producer with your note attached.</li>
+    </ol>
+    <p>Once active, posts can be edited by their owner or by any admin. Producers see an <strong>Edit</strong> link on their dashboard; admins can edit any post from the public job detail page.</p>
+
+    <h2 id="member-imports">Member imports</h2>
+    <p><code>/admin/import</code> lets you bulk-create member rows from a CSV or TSV file. Typical use case: pre-seeding the platform with a partner's existing membership list so members don't have to re-onboard.</p>
+    <div class="table-wrap">
+      <table class="field-table">
+        <thead><tr><th>Column</th><th>Required</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><code>full_name</code></td><td>Yes</td><td></td></tr>
+          <tr><td><code>email</code></td><td>Yes</td><td>Used as the unique key; existing rows are updated, not duplicated.</td></tr>
+          <tr><td><code>role</code></td><td>No</td><td><code>Producer</code>, <code>Editor</code>, or <code>Admin</code>. Defaults to <code>Editor</code>.</td></tr>
+          <tr><td><code>location</code></td><td>No</td><td></td></tr>
+          <tr><td><code>bio</code></td><td>No</td><td></td></tr>
+          <tr><td><code>website</code>, <code>linkedin</code>, <code>imdb</code></td><td>No</td><td>One URL each.</td></tr>
+          <tr><td><code>specialties</code></td><td>No</td><td>Comma- or semicolon-separated list.</td></tr>
+          <tr><td><code>verified_ade</code></td><td>No</td><td><code>true</code> / <code>false</code>. Defaults to <code>false</code>.</td></tr>
+          <tr><td><code>dpa_verified</code></td><td>No</td><td><code>true</code> / <code>false</code>. Defaults to <code>false</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Imported rows are created with <code>status = Imported</code> and <code>onboarded = true</code>. They become <code>Active</code> the first time the person signs in with that email address.</p>
+
+    <h2 id="settings">Settings and partner gate codes</h2>
+    <p>Visit <code>/admin/settings</code> (or click <strong>Credentials</strong> in the admin panel). This page manages the access codes for the partner gates at <code>/join/dpa</code> and <code>/join/ade</code>.</p>
+    <p>For each partner you'll see:</p>
+    <ul>
+      <li>The gate URL to share.</li>
+      <li>The current code, hidden until you click <strong>Reveal</strong>, with a <strong>Copy</strong> button.</li>
+      <li>Who last changed it and when.</li>
+      <li><strong>Generate</strong> (random 64-bit hex) or a free-form input field.</li>
+      <li><strong>Save &amp; rotate</strong> — takes effect immediately.</li>
+    </ul>
+    <div class="callout warn">
+      <strong>Rotating a code</strong> stops the old one immediately. Already-approved members keep their badges; only new signups are affected. Send the new code to the partner over your usual private channel.
+    </div>
+
+    <h2 id="email-automations-glance">Email automations at a glance</h2>
+    <p>Every email the platform sends comes from an Airtable Automation. There are eight in total. They run inside Airtable — no code deployment needed to change them.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Name</th><th>Fires when</th><th>Sent to</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Job approved</td><td>Admin clicks Activate on <code>/admin</code></td><td>Producer who posted</td></tr>
+          <tr><td>2</td><td>Application submitted</td><td>Editor submits the apply form</td><td>Producer + admin inbox</td></tr>
+          <tr><td>3</td><td>Payment completed</td><td>Stripe webhook records a payment</td><td>The Producer</td></tr>
+          <tr><td>4</td><td>Member approved</td><td>Admin clicks Approve on a pending member</td><td>The new member</td></tr>
+          <tr><td>5</td><td>Member rejected</td><td>Admin clicks Reject on a pending member</td><td>The rejected member</td></tr>
+          <tr><td>6</td><td>Job rejected</td><td>Admin clicks Reject on a pending post</td><td>The Producer</td></tr>
+          <tr><td>7</td><td>Welcome on signup</td><td>Member row created with <code>status = Active</code> via partner gate</td><td>The new member</td></tr>
+          <tr><td>8</td><td>Magic-link sign-in</td><td>Member requests a magic link from <code>/login</code></td><td>The requesting member</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Full HTML bodies, merge-field instructions, and rebuild steps live in <code>docs/EMAIL_AUTOMATIONS.md</code>. That file is the source of truth for restoring any accidentally deleted automation.</p>
+
+    <h2 id="stripe-admin">Stripe — payments and receipts</h2>
+    <p>Producer payments flow through Stripe Checkout. Default price is <strong>$49 per post</strong>; this can be changed in the Stripe dashboard without redeploying.</p>
+    <p>To audit payments:</p>
+    <ul>
+      <li><strong>In Stripe</strong> — sign in to the Stripe dashboard, open <strong>Payments</strong>. Each successful payment links to the customer's email and the Checkout Session ID.</li>
+      <li><strong>In Airtable</strong> — the <code>payments</code> table has one row per successful payment with <code>stripe_session_id</code>, <code>amount</code>, <code>paid_at</code>, the linked Producer, and the linked job post.</li>
+      <li><strong>In the Producer's inbox</strong> — Automation #3 sends a receipt with the Stripe-hosted receipt URL.</li>
+    </ul>
+
+    <h2 id="maintenance">Routine maintenance</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Task</th><th>How to do it</th></tr></thead>
+        <tbody>
+          <tr><td>Add a new field to a record</td><td>Add the field in Airtable first, then ask the developer to surface it in the UI. The platform tolerates extra fields it doesn't know about.</td></tr>
+          <tr><td>Change the per-post price</td><td>Update the price in Stripe. If <code>STRIPE_PRICE_ID_JOB_POST</code> is set in Vercel, update it to the new Price ID; otherwise the change takes effect immediately.</td></tr>
+          <tr><td>Rotate a partner code</td><td>Use <code>/admin/settings</code>, then notify the partner.</td></tr>
+          <tr><td>Close an expired post manually</td><td>Open the row in <code>Jobs Postings</code> and set <code>status</code> to <code>Closed</code>. Disappears from the public board within seconds.</td></tr>
+          <tr><td>Suspend a problem account</td><td>Open the row in <code>members</code> and set <code>status</code> to <code>Suspended</code>. Actions blocked; badges hidden immediately.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ══════════════════════════════ PART III ══════════════════════════════ -->
+    <div class="part-divider">
+      <span class="chip">Part III</span>
+      <span class="part-title">End-User Guides</span>
+      <div class="line"></div>
+    </div>
+    <p style="color:var(--text-muted); font-size:14px;">For Producers, Editors, and anyone using the platform day to day. Read the section that matches your role.</p>
+
+    <h2 id="getting-started">Getting started</h2>
+    <p>Visit the homepage. You can browse jobs without signing in, but applying or posting requires an account.</p>
+
+    <h3>Sign-in options</h3>
+    <p>There are three ways to sign in, listed in order of convenience:</p>
+    <ol>
+      <li><strong>Google.</strong> Click <strong>Sign in with Google</strong> on <code>/login</code>. Fastest path. Recommended if your work email is on Google Workspace.</li>
+      <li><strong>Magic link.</strong> Type your email on <code>/login</code> and click <strong>Email me a link</strong>. Check your inbox for a one-tap sign-in link valid for 15 minutes. Useful if you prefer not to attach a password to the account.</li>
+      <li><strong>Email + password.</strong> If you've set a password (available from <code>/account/password</code>), you can sign in directly.</li>
+    </ol>
+
+    <h3>Signing up through a partner gate</h3>
+    <p>If your organization (DPA, ADE) shared a private URL and access code, use that URL — not the regular <code>/login</code> page:</p>
+    <ul>
+      <li><code>https://ade-ten.vercel.app/join/dpa</code> — Documentary Producers Alliance</li>
+      <li><code>https://ade-ten.vercel.app/join/ade</code> — Alliance of Doc Editors</li>
+    </ul>
+    <p>Enter the code your partner provided, then sign in with Google. Your account is created with the correct role, the correct verified badge, and <code>Active</code> status — no waiting for admin review.</p>
+
+    <h3>Signing up directly</h3>
+    <p>Go to <code>/login</code> and sign in. On your first sign-in, you'll be sent to onboarding to pick a role and fill in your profile. An admin will review your account; you'll receive an email when you're approved.</p>
+
+    <h2 id="onboarding">Onboarding — picking your role</h2>
+    <p>After your first sign-in (without a partner code), you'll see the onboarding page. Two paths:</p>
+    <div class="card-grid">
+      <div class="card-sm">
+        <div class="card-label">I'm a Producer</div>
+        <p>You'll post editing jobs. Payment is required per post via Stripe.</p>
+      </div>
+      <div class="card-sm">
+        <div class="card-label">I'm an Editor</div>
+        <p>You'll browse jobs and apply. Free to use.</p>
+      </div>
+    </div>
+    <div class="callout warn">
+      You can't switch roles later without admin help, so pick the one that matches your work.
+    </div>
+    <p>Below the role picker is a short profile form — all optional, but the more you fill in the more useful your account becomes. Your name, bio, location, and links (website, LinkedIn, IMDb) appear in the talent directory and on any job posts you create.</p>
+    <p><strong>Specialties</strong> (optional): Feature Doc, Series, Short, Branded, Archival, Verité.</p>
+    <p><strong>Timezone</strong> (optional): for editors, lets producers spot timezone-friendly applicants at a glance.</p>
+
+    <h2 id="for-producers">For Producers — posting a job</h2>
+    <p>Click <strong>Post a job</strong> from the dashboard or visit <code>/jobs/post</code>.</p>
+    <div class="table-wrap">
+      <table class="field-table">
+        <thead><tr><th>Field</th><th>What goes in it</th></tr></thead>
+        <tbody>
+          <tr><td>Job title</td><td>e.g. "Lead Editor — Feature Documentary". Be specific; this is the headline editors see in listings.</td></tr>
+          <tr><td>Production company</td><td>Your company or production-shingle name.</td></tr>
+          <tr><td>Employer email</td><td>The address applicants can reach for follow-up. Doesn't have to match your sign-in email.</td></tr>
+          <tr><td>Credit (role)</td><td>Editor, Assistant Editor, Colorist, etc.</td></tr>
+          <tr><td>Project duration</td><td>e.g. "8 weeks", "3 months", "ongoing through Q3".</td></tr>
+          <tr><td>Location</td><td>City, region, or "Worldwide".</td></tr>
+          <tr><td>Remote / on-site</td><td>Remote, On-site, or Hybrid.</td></tr>
+          <tr><td>Compensation</td><td>Rate or range, e.g. "$45–55/hr" or "$3,500 flat".</td></tr>
+          <tr><td>Compensation type</td><td>Hourly, Weekly, or Flat rate.</td></tr>
+          <tr><td>Editing program</td><td>Avid Media Composer, Adobe Premiere Pro, DaVinci Resolve, or Final Cut Pro.</td></tr>
+          <tr><td>Project details</td><td>What the project is, tone, timeline, responsibilities, requirements. The longer the better — editors decide whether to apply based on this.</td></tr>
+          <tr><td>Tags</td><td>At least one. Used for filtering on the public board. Examples: "Feature Doc", "Series", "Short".</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Pay to publish</h3>
+    <p>After submitting, you're redirected to a Stripe Checkout page. Pay the per-post fee ($49 by default). When payment completes, you land back on your dashboard with a confirmation banner.</p>
+    <p>If checkout fails or you close the tab, your post is saved with status <code>Pending Payment</code>. Click <strong>Pay to publish</strong> on the dashboard card to retry whenever you're ready.</p>
+
+    <h3>After payment — admin review</h3>
+    <p>A site admin reviews every paid post before it goes live. This usually takes a few hours during business hours. Check your inbox for the "Job approved" email once it's live for 30 days. If your post is rejected, Automation #6 emails you with the admin's note explaining why.</p>
+
+    <h3>Receiving applications</h3>
+    <p>When an editor applies, you'll receive an email immediately (Automation #2) with their name, email, message, reel URL, and rate expectation. The application also appears on your dashboard under <strong>Applications received</strong>, both as a preview on <code>/dashboard</code> and on <code>/dashboard/applications</code>.</p>
+    <p>Reach out directly by email. The platform doesn't have an in-app messaging system by design — email is where this industry already lives.</p>
+
+    <h3>Editing or expiring a post</h3>
+    <p>Active posts have an <strong>Edit post</strong> link on the dashboard. You can update any field at any time without re-paying. Posts expire automatically 30 days after going live; to close one early, ask an admin to flip the status.</p>
+
+    <h2 id="for-editors">For Editors — finding and applying</h2>
+
+    <h3>Browsing</h3>
+    <p>The homepage and <code>/jobs</code> show the full board. Each card shows job title, company, location, compensation, verified badges on the Producer, and tags. Use the <strong>filter sidebar</strong> to narrow by tag, location type, or compensation type; use the <strong>search bar</strong> for specific titles or companies.</p>
+
+    <h3>Applying</h3>
+    <p>On a job detail page, click <strong>Apply</strong>. Sign in if you haven't already. The apply form is intentionally short:</p>
+    <div class="table-wrap">
+      <table class="field-table">
+        <thead><tr><th>Field</th><th>What goes in it</th></tr></thead>
+        <tbody>
+          <tr><td>Your name</td><td>Pre-filled from your profile.</td></tr>
+          <tr><td>Contact email</td><td>Pre-filled. The Producer will reply to this address.</td></tr>
+          <tr><td>Reel / portfolio URL</td><td>Optional but strongly recommended. A direct link to your best relevant work.</td></tr>
+          <tr><td>Rate expectation</td><td>Optional. Helps the Producer triage quickly.</td></tr>
+          <tr><td>Message</td><td>Required. Two or three sentences on why you're a fit.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Submit. The Producer is emailed immediately. The platform deliberately does not notify you of a rejection — silence after a reasonable window means it wasn't right this time.</p>
+
+    <h3>Tracking your applications</h3>
+    <p>Your dashboard has a <strong>Jobs you applied to</strong> section listing every post you've applied to, with the post's current status. If a post is <code>Closed</code>, the producer is no longer reviewing applicants. If it's <code>Active</code>, your application is still in the running.</p>
+
+    <h2 id="dashboard">Your dashboard</h2>
+    <p>Visit <code>/dashboard</code> after signing in. Three sections appear depending on your role and activity:</p>
+    <ul>
+      <li><strong>Your posts</strong> — every job post you've created, with status badges and quick actions. Up to 6 preview cards; click <strong>See all →</strong> for the full paginated list at <code>/dashboard/posts</code>.</li>
+      <li><strong>Applications received</strong> — applicants on your posts. Up to 4 preview cards; full list at <code>/dashboard/applications</code>.</li>
+      <li><strong>Jobs you applied to</strong> — posts you've applied to with current status. Up to 6 preview cards; full list at <code>/dashboard/applied</code>.</li>
+    </ul>
+    <p>Sections only appear if there's something to show. A brand-new producer who hasn't posted yet sees the empty state and a <strong>Post a job</strong> button.</p>
+
+    <h2 id="talent-directory">The talent directory</h2>
+    <p><code>/talent</code> is a public directory of verified Editors. Anyone — signed in or not — can browse it. Each profile shows the editor's name, photo (if uploaded), bio, location, specialties, verified badges, and links.</p>
+    <p>If you're an Editor and have completed onboarding, your profile is in the directory automatically. There is currently no opt-out — if you do not want to appear, ask an admin to suspend your account or remove specific links from your profile.</p>
+
+    <h2 id="account">Managing your account</h2>
+    <p>From <code>/account/password</code>:</p>
+    <ul>
+      <li><strong>Set a password</strong> if you signed up with Google or magic link and want a third sign-in option.</li>
+      <li><strong>Change your password</strong> if you already have one.</li>
+    </ul>
+    <p>To update your profile (bio, location, links, specialties), ask an admin to update your row in the <code>members</code> Airtable table. A self-service edit page is a likely future addition.</p>
+    <p>To delete your account, email the platform's support address (see <em>Where to get help</em> in the Appendix). The administrator will suspend or remove your record.</p>
+
+    <!-- ══════════════════════════════ PART IV ══════════════════════════════ -->
+    <div class="part-divider">
+      <span class="chip">Part IV</span>
+      <span class="part-title">Reference</span>
+      <div class="line"></div>
+    </div>
+    <p style="color:var(--text-muted); font-size:14px;">Roles, statuses, email catalog, brand, and tech stack. Dense and scannable by design.</p>
+
+    <h2 id="roles-permissions">Roles and permissions</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Capability</th><th class="center">Editor</th><th class="center">Producer</th><th class="center">Admin</th></tr></thead>
+        <tbody>
+          <tr><td>Browse jobs</td><td class="center">✓</td><td class="center">✓</td><td class="center">✓</td></tr>
+          <tr><td>Apply to jobs</td><td class="center">✓</td><td class="center">✓</td><td class="center">✓</td></tr>
+          <tr><td>Post jobs</td><td class="center">Free</td><td class="center">Paid ($49)</td><td class="center">Free</td></tr>
+          <tr><td>Appear in talent directory</td><td class="center">✓</td><td class="center">—</td><td class="center">—</td></tr>
+          <tr><td>Earn <span class="badge badge-navy">Verified ADE</span> badge</td><td class="center">✓</td><td class="center">—</td><td class="center">—</td></tr>
+          <tr><td>Earn <span class="badge badge-teal">DPA Verified</span> badge</td><td class="center">—</td><td class="center">✓</td><td class="center">—</td></tr>
+          <tr><td>Edit own posts</td><td class="center">✓</td><td class="center">✓</td><td class="center">✓</td></tr>
+          <tr><td>Edit anyone's posts</td><td class="center">—</td><td class="center">—</td><td class="center">✓</td></tr>
+          <tr><td>Approve / reject members</td><td class="center">—</td><td class="center">—</td><td class="center">✓</td></tr>
+          <tr><td>Approve / reject posts</td><td class="center">—</td><td class="center">—</td><td class="center">✓</td></tr>
+          <tr><td>Rotate partner-gate codes</td><td class="center">—</td><td class="center">—</td><td class="center">✓</td></tr>
+          <tr><td>Run member imports</td><td class="center">—</td><td class="center">—</td><td class="center">✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The role check is server-side. Editors and Admins post jobs without paying; the payment flow only fires for members whose <code>role</code> is <code>Producer</code>.</p>
+
+    <h2 id="status-reference">Status reference</h2>
+    <h3>Member status</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>Pending</code></td><td>Direct signup awaiting admin review. Can sign in and browse; no badges yet.</td></tr>
+          <tr><td><code>Active</code></td><td>Approved or auto-activated via partner gate. Full role privileges.</td></tr>
+          <tr><td><code>Suspended</code></td><td>Admin-rejected or removed. Sign-in works; actions blocked; badges hidden.</td></tr>
+          <tr><td><code>Imported</code></td><td>Created via admin import; not yet signed in. Becomes <code>Active</code> on first sign-in.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Job post status</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>Draft</code></td><td>Reserved; current flow does not use.</td></tr>
+          <tr><td><code>Pending Payment</code></td><td>Created by a Producer; awaiting Stripe checkout.</td></tr>
+          <tr><td><code>Pending Review</code></td><td>Paid (or posted free by Editor/Admin); awaiting admin approval.</td></tr>
+          <tr><td><code>Active</code></td><td>Live on the public board. Default expiry: 30 days.</td></tr>
+          <tr><td><code>Closed</code></td><td>Expired or manually closed. Read-only.</td></tr>
+          <tr><td><code>Rejected</code></td><td>Admin declined. Read-only.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Application status</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>New</code></td><td>Default — the applicant just submitted.</td></tr>
+          <tr><td>(Custom values)</td><td>Producers can set their own follow-up labels in Airtable — e.g. "Replied", "Shortlisted", "Passed". The portal doesn't enforce a vocabulary here.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="email-catalog">Email catalog</h2>
+    <p>All eight automations live in Airtable. Full HTML bodies in <code>docs/EMAIL_AUTOMATIONS.md</code>. Sender: <code>kristylis@gmail.com</code> via the Airtable Gmail integration.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Name</th><th>Trigger record</th><th>Sent to</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Job approved</td><td><code>Jobs Postings</code> row → <code>status = Active</code></td><td>Producer</td></tr>
+          <tr><td>2</td><td>Application submitted</td><td><code>applications</code> row created with <code>type = Job Application</code></td><td>Producer + admin inbox</td></tr>
+          <tr><td>3</td><td>Payment completed</td><td><code>payments</code> row created</td><td>Producer who paid</td></tr>
+          <tr><td>4</td><td>Member approved</td><td><code>members</code> row → <code>status = Active</code> via admin</td><td>New member</td></tr>
+          <tr><td>5</td><td>Member rejected</td><td><code>members</code> row → <code>status = Suspended</code></td><td>Rejected member</td></tr>
+          <tr><td>6</td><td>Job rejected</td><td><code>Jobs Postings</code> row → <code>status = Rejected</code></td><td>Producer</td></tr>
+          <tr><td>7</td><td>Welcome on signup</td><td><code>members</code> row created with <code>status = Active</code> (partner gate)</td><td>New member</td></tr>
+          <tr><td>8</td><td>Magic-link sign-in</td><td><code>magic_link_tokens</code> row created</td><td>Requesting member</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="brand">Brand guidelines</h2>
+    <h3>Color palette</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Token</th><th>Hex</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td><code>ade-navy</code></td><td><code>#1E2A5A</code></td><td>Primary text, headers, hero backgrounds</td></tr>
+          <tr><td><code>ade-navy-alt</code></td><td><code>#2B3A73</code></td><td>Hover states, secondary navy</td></tr>
+          <tr><td><code>ade-teal</code></td><td><code>#6EC1C2</code></td><td>Primary action buttons, brand accent</td></tr>
+          <tr><td><code>ade-teal-dark</code></td><td><code>#4FA7A8</code></td><td>Link hover, button hover</td></tr>
+          <tr><td><code>ade-teal-light</code></td><td><code>#A8DADC</code></td><td>Subtle teal accents, badges</td></tr>
+          <tr><td><code>ade-gray</code></td><td><code>#F5F7FA</code></td><td>Page background, neutral surfaces</td></tr>
+          <tr><td>White</td><td><code>#FFFFFF</code></td><td>Card backgrounds, primary surfaces</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Ratio across any page: <strong>70% neutral / 20% navy / 10% teal</strong>.</p>
+
+    <h3>Typography</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Family</th><th>Use</th><th>Weights</th></tr></thead>
+        <tbody>
+          <tr><td>Montserrat</td><td>Display headings, hero, section titles</td><td>600, 700</td></tr>
+          <tr><td>Inter</td><td>Body copy, captions, form labels</td><td>400, 500</td></tr>
+          <tr><td>Playfair Display</td><td>Pull-quotes, accent moments only</td><td>400 italic</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Voice</h3>
+    <blockquote>Post your next doc. Find your editor.</blockquote>
+    <p>Direct. Industry-insider. No marketing fluff. The platform speaks to people who already know what an Avid is. Avoid emoji, exclamation marks, and superlatives. When in doubt, say less.</p>
+
+    <h3>Component conventions</h3>
+    <ul>
+      <li>Card content blocks: 14px corner radius, subtle navy-tinted drop shadow.</li>
+      <li>Primary action buttons: teal background, white text, fully rounded (<code>rounded-full</code>).</li>
+      <li>Secondary actions: navy text, transparent background, underline on hover.</li>
+      <li>Verified badges: navy chip for <span class="badge badge-navy">Verified ADE</span>, teal chip for <span class="badge badge-teal">DPA Verified</span>.</li>
+    </ul>
+
+    <h2 id="tech-stack">Tech stack</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Layer</th><th>Choice</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Frontend framework</td><td>Next.js 15 (App Router)</td><td>Server-rendered for SEO; React Server Components keep client bundles tiny.</td></tr>
+          <tr><td>Language</td><td>TypeScript</td><td>Type safety across the Airtable schema and component props.</td></tr>
+          <tr><td>Styling</td><td>Tailwind CSS 3.4 + brand tokens</td><td>Atomic classes; brand colors centralized in <code>tailwind.config.ts</code>.</td></tr>
+          <tr><td>Auth</td><td>NextAuth v5</td><td>Google OAuth + magic link + password (scrypt-hashed).</td></tr>
+          <tr><td>Database</td><td>Airtable</td><td>No SQL to maintain; non-technical admins can edit data directly in the UI.</td></tr>
+          <tr><td>Payments</td><td>Stripe Checkout</td><td>Hosted checkout — PCI scope stays minimal.</td></tr>
+          <tr><td>Email</td><td>Airtable Automations + Gmail</td><td>One less integration; running cost stays at $0/month.</td></tr>
+          <tr><td>Validation</td><td>Zod</td><td>Runtime type-safe input validation.</td></tr>
+          <tr><td>Hosting</td><td>Vercel</td><td>Native Next.js hosting, instant rollbacks, edge cache.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ══════════════════════════════ APPENDIX ══════════════════════════════ -->
+    <div class="part-divider">
+      <span class="chip">Appendix</span>
+      <span class="part-title">Reference &amp; Support</span>
+      <div class="line"></div>
+    </div>
+
+    <h2 id="glossary">Glossary</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>ADE</td><td>Alliance of Doc Editors — the partner organization for editors.</td></tr>
+          <tr><td>DPA</td><td>Documentary Producers Alliance — the partner organization for producers.</td></tr>
+          <tr><td>Partner gate</td><td>A private URL + access code that lets a partner's members auto-onboard with the right role and badge.</td></tr>
+          <tr><td>Member</td><td>Any account on the platform, regardless of role.</td></tr>
+          <tr><td>Producer</td><td>A member who posts jobs. Pays per post via Stripe.</td></tr>
+          <tr><td>Editor</td><td>A member who applies to jobs. Free to use.</td></tr>
+          <tr><td>Admin</td><td>A member who moderates the platform.</td></tr>
+          <tr><td>Verified ADE</td><td>Badge granted to editors verified by ADE (directly or via the partner gate).</td></tr>
+          <tr><td>DPA Verified</td><td>Badge granted to producers verified by DPA (directly or via the partner gate).</td></tr>
+          <tr><td>Automation</td><td>An Airtable workflow that fires on a record change. Used for all transactional email.</td></tr>
+          <tr><td>Pending Payment</td><td>A job post status meaning the post is saved but Stripe checkout is incomplete.</td></tr>
+          <tr><td>Pending Review</td><td>A job post status meaning payment is complete and admin approval is awaited.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="help">Where to get help</h2>
+    <div class="card">
+      <p>For platform issues, questions, or account removal requests, email <strong>kristylis@gmail.com</strong>. The same address is the reply-to on every transactional email the platform sends.</p>
+      <p>For partner-organization questions (DPA or ADE codes, badges, member lists), reach out to the partner organization directly through their usual channels. The platform never holds partner member lists.</p>
+    </div>
+
+    <h2 id="maintainer">Maintainer documentation</h2>
+    <p>The technical setup documentation lives alongside this file in <code>docs/</code>. These are for whoever is responsible for the codebase, Airtable base, or Stripe account — not needed for day-to-day operation.</p>
+
+    <div style="margin: 20px 0;">
+      <span class="appendix-link">docs/AIRTABLE_SETUP.md</span>
+      <span class="appendix-link">docs/STRIPE_SETUP.md</span>
+      <span class="appendix-link">docs/EMAIL_AUTOMATIONS.md</span>
+      <span class="appendix-link">docs/PARTNER_GATES.md</span>
+    </div>
+
+    <p>Key files in the codebase for orientation:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>File / Directory</th><th>What it contains</th></tr></thead>
+        <tbody>
+          <tr><td><code>app/(main)/</code></td><td>Every user-facing page.</td></tr>
+          <tr><td><code>components/</code></td><td>UI components, including reusable dashboard cards.</td></tr>
+          <tr><td><code>lib/airtable.ts</code></td><td>Every read and write against Airtable.</td></tr>
+          <tr><td><code>lib/auth.ts</code></td><td>NextAuth configuration.</td></tr>
+          <tr><td><code>lib/stripe.ts</code></td><td>Stripe Checkout session creation.</td></tr>
+          <tr><td><code>lib/email.ts</code></td><td>Outgoing email helpers (most email fires from Airtable Automations).</td></tr>
+          <tr><td><code>tailwind.config.ts</code></td><td>Brand tokens.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>For new developers: start from the project README at the repo root, then this document, then the four maintainer docs above. That is the full picture.</p>
+
+  </main>
+
+  <footer>
+    <strong>ADE Jobs Portal</strong> — Complete Documentation &nbsp;·&nbsp;
+    Alliance of Doc Editors &nbsp;·&nbsp;
+    <strong>kristylis@gmail.com</strong>
+  </footer>
+
+</div><!-- end #main -->
+
+</body>
+</html>
